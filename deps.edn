@@ -1,0 +1,11 @@
+{:paths ["src/main" "resources"]
+ :deps  {org.clojure/clojure            {:mvn/version "1.12.0"}
+         com.fulcrologic/statecharts     {:mvn/version "1.4.0-RC3-SNAPSHOT"}
+         com.wsscode/pathom              {:mvn/version "2.4.0"}
+         ring/ring-core                  {:mvn/version "1.15.3"}
+         ring/ring-jetty-adapter         {:mvn/version "1.15.3"}
+         com.cognitect/transit-clj       {:mvn/version "1.0.333"}}
+ :aliases {:run  {:main-opts ["-m" "com.fulcrologic.statecharts.visualizer.standalone"]}
+           :test {:extra-paths ["src/test"]
+                  :extra-deps  {lambdaisland/kaocha    {:mvn/version "1.91.1392"}
+                                fulcrologic/fulcro-spec {:mvn/version "3.2.8"}}}}}
