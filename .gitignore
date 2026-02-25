@@ -10,3 +10,6 @@ node_modules/
 .lsp/
 .clj-kondo/
 out/
+resources/public/viz/js/cljs-runtime
+.shadow-cljs
+resources/public/viz/js

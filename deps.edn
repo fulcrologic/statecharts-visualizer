@@ -8,4 +8,11 @@
  :aliases {:run  {:main-opts ["-m" "com.fulcrologic.statecharts.visualizer.standalone"]}
            :test {:extra-paths ["src/test"]
                   :extra-deps  {lambdaisland/kaocha    {:mvn/version "1.91.1392"}
-                                fulcrologic/fulcro-spec {:mvn/version "3.2.8"}}}}}
+                                fulcrologic/fulcro-spec {:mvn/version "3.2.8"}}}
+           :dev  {:extra-paths ["src/dev"]
+                  :override-deps {com.fulcrologic/statecharts {:local/root "../statecharts"}}
+                  :extra-deps {thheller/shadow-cljs            {:mvn/version "3.3.4"}
+                               com.fulcrologic/fulcro           {:mvn/version "3.9.3"}
+                               com.fulcrologic/fulcro-rad       {:mvn/version "1.6.18"}
+                               org.clojure/clojurescript        {:mvn/version "1.12.116"}
+                               binaryage/devtools               {:mvn/version "1.0.7"}}}}}

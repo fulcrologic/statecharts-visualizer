@@ -46,39 +46,14 @@
 ;;; ---------------------------------------------------------------------------
 ;;; Static file serving
 
-(defn- serve-static
-  "Serves a file from classpath at `resource-path`, returning a Ring response map
-  with the given `content-type`, or nil when the resource is not found."
-  [resource-path content-type]
-  (when-let [resource (io/resource resource-path)]
-    (-> (response/response (slurp resource))
-      (response/content-type content-type))))
-
 (defn- static-file-handler
   "Returns a Ring response for the requested URI, serving files from `public/viz/`
   on the classpath. Unknown paths fall back to `index.html` for SPA routing."
   [request]
-  (let [uri  (:uri request)
-        path (if (= uri "/")
-               "public/viz/index.html"
-               (str "public/viz" uri))]
-    (cond
-      (or (= uri "/") (.endsWith ^String uri ".html"))
-      (or (serve-static path "text/html")
-        (serve-static "public/viz/index.html" "text/html"))
-
-      (.endsWith ^String uri ".js")
-      (serve-static path "application/javascript")
-
-      (.endsWith ^String uri ".css")
-      (serve-static path "text/css")
-
-      (.endsWith ^String uri ".map")
-      (serve-static path "application/json")
-
-      :else
-      (or (serve-static path "application/octet-stream")
-        (serve-static "public/viz/index.html" "text/html")))))
+  (let [uri (:uri request)
+        path (subs (if (= uri "/") "/index.html" uri) 1)]
+    (or (response/resource-response path {:root "public/viz"})
+      (response/resource-response "index.html" {:root "public/viz"}))))
 
 ;;; ---------------------------------------------------------------------------
 ;;; Route handlers

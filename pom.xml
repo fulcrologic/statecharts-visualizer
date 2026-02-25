@@ -5,6 +5,11 @@
   <artifactId>statecharts-visualizer</artifactId>
   <version>1.0.0-SNAPSHOT</version>
   <packaging>jar</packaging>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.8</maven.compiler.source>
+    <maven.compiler.target>1.8</maven.compiler.target>
+  </properties>
   <name>Statecharts Visualizer</name>
   <description>Standalone visualization server for com.fulcrologic/statecharts</description>
   <url>https://github.com/fulcrologic/statecharts-visualizer</url>
@@ -19,6 +24,13 @@
     <connection>scm:git:git://github.com/fulcrologic/statecharts-visualizer.git</connection>
     <developerConnection>scm:git:ssh://git@github.com/fulcrologic/statecharts-visualizer.git</developerConnection>
   </scm>
+  <distributionManagement>
+    <repository>
+      <id>clojars</id>
+      <name>Clojars repository</name>
+      <url>https://clojars.org/repo</url>
+    </repository>
+  </distributionManagement>
   <dependencies>
     <dependency>
       <groupId>org.clojure</groupId>
@@ -55,9 +67,32 @@
     <sourceDirectory>src/main</sourceDirectory>
     <resources>
       <resource>
+        <directory>src/main</directory>
+      </resource>
+      <resource>
         <directory>resources</directory>
+        <excludes>
+          <exclude>public/viz/js/cljs-runtime/**</exclude>
+          <exclude>public/viz/js/manifest.edn</exclude>
+        </excludes>
       </resource>
     </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-gpg-plugin</artifactId>
+        <version>1.6</version>
+        <executions>
+          <execution>
+            <id>sign-artifacts</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>sign</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
   </build>
   <repositories>
     <repository>

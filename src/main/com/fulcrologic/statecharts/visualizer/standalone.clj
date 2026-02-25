@@ -62,6 +62,9 @@
           (recur rest-args
                  (assoc opts :help true))
 
+          (= "--" flag)
+          (recur rest-args opts)
+
           :else
           (recur rest-args
                  (update opts :unknown (fnil conj []) flag)))))))
@@ -94,9 +97,12 @@
                     working-memory-store
                     processor]} env
         chart-count (reduce + 0 (mapv #(scan-namespace-charts! env %) (or namespaces [])))
-        handler     (pathom/make-parser {:registry  statechart-registry
+        pathom-fn   (pathom/make-parser {:registry  statechart-registry
                                          :store     working-memory-store
-                                         :processor processor})]
+                                         :processor processor})
+        chart-reg   (atom {})
+        handler     (server/make-handler {:pathom-handler pathom-fn
+                                          :chart-registry chart-reg})]
     (if (seq namespaces)
       (do
         (println "Statecharts Visualizer — namespace mode")
@@ -107,9 +113,8 @@
         (println "Statecharts Visualizer — POST-only mode")
         (println (str "  Port:               " port))
         (println "  POST chart definitions to /api/chart")))
-    (server/start-server! {:port           port
-                           :handler        handler
-                           :chart-registry statechart-registry})))
+    (server/start-server! {:port    port
+                           :handler handler})))
 
 (defn -main
   "Entry point. Parses `args`, validates them, and starts the server in the
@@ -134,7 +139,10 @@
 
     (cond
       remote
-      (let [handler (proxy/make-proxy-handler remote)]
+      (let [proxy-fn  (proxy/make-proxy-handler remote)
+            chart-reg (atom {})
+            handler   (server/make-handler {:pathom-handler proxy-fn
+                                            :chart-registry chart-reg})]
         (println "Statecharts Visualizer — remote proxy mode")
         (println (str "  Port:   " port))
         (println (str "  Remote: " remote))

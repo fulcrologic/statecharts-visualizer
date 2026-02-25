@@ -1,0 +1,9 @@
+{:deps     {:aliases [:dev]}
+ :dev-http {8090 "resources/public/viz"}
+ :builds
+ {:viz {:target     :browser
+        :output-dir "resources/public/viz/js"
+        :asset-path "/js"
+        :modules    {:main {:init-fn com.fulcrologic.statecharts.visualizer.app.main/init}}
+        :devtools   {:after-load com.fulcrologic.statecharts.visualizer.app.main/refresh}
+        :compiler-options {:infer-externs :auto}}}}
